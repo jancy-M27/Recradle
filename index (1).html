@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECRADLE - Give Tech a Second Cradle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #4CAF50;
+            --accent: #FFC107;
+            --light: #F5F5F5;
+            --dark: #263238;
+            --accent2: #FF7043;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--dark);
+            font-weight: bold;
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-left: 10px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent) !important;
+            transform: translateY(-2px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(39, 125, 50, 0.85), rgba(76, 175, 80, 0.85)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1473&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom right, transparent 49%, white 50%);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--dark);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e6b000;
+            border-color: #e6b000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .center-title {
+            text-align: center;
+        }
+        
+        .center-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .category-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+        
+        .process-step:hover .step-number {
+            transform: scale(1.1);
+            background-color: var(--secondary);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-heading {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .copyright {
+            background-color: rgba(0,0,0,0.2);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .login-container, .register-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin: 50px 0;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(39, 125, 50, 0.25);
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .booking-form {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .category-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .category-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-option:hover, .category-option.active {
+            border-color: var(--primary);
+            background-color: rgba(39, 125, 50, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .category-img {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .pickup-status {
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-confirmed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .humor-bubble {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 15px;
+            border-radius: 20px;
+            position: relative;
+            max-width: 80%;
+            margin: 20px auto;
+            font-weight: 500;
+        }
+        
+        .humor-bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--accent) transparent transparent;
+        }
+        
+        .emotional-appeal {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin: 20px 0;
+            position: relative;
+            height: 100%;
+        }
+        
+        .testimonial-card:before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(39, 125, 50, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .slot-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+        
+        .slot-option:hover, .slot-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(39, 125, 50, 0.05);
+        }
+        
+        .reward-badge {
+            background: linear-gradient(135deg, var(--accent), #ffa500);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .progress-container {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .impact-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .floating-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .floating-icon:hover {
+            transform: scale(1.1);
+            background-color: var(--secondary);
+        }
+        
+        .chat-bubble {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 250px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .chat-bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: white transparent transparent;
+        }
+        
+        .review-form {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .star-rating {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+        }
+        
+        .star-rating .star {
+            margin: 0 5px;
+            transition: color 0.2s;
+        }
+        
+        .star-rating .star:hover,
+        .star-rating .star.active {
+            color: var(--accent);
+        }
+        
+        .quote-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .quote-author {
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <div class="logo-circle">R</div>
+                RECRADLE
+                <span class="tagline d-none d-md-inline">Give Tech a Second Cradle</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">Benefits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Quotes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-accent ms-2" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-4 fw-bold mb-3">RECRADLE</h1>
+                    <p class="lead mb-4" style="font-size: 1.5rem;">Give Tech a Second Cradle</p>
+                    <p class="lead mb-5">Transform your electronic waste into valuable resources. We give your old devices a new life while rewarding you for your eco-conscious choice!</p>
+                    <div class="humor-bubble">
+                        <i class="fas fa-lightbulb me-2"></i>Your old smartphone could brew your next cup of chai! ☕
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                        <a href="#booking" class="btn btn-accent btn-lg">Book Free Pickup Now</a>
+                        <a href="#how-it-works" class="btn btn-outline-light btn-lg">See How It Works</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Counter -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="impact-counter">15,842</div>
+                    <p>Devices Recycled</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="impact-counter">4,526</div>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="impact-counter">35.2T</div>
+                    <p>E-Waste Processed</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="impact-counter">₹6.8L</div>
+                    <p>Rewards Given</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5" id="how-it-works">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">As Easy As 1-2-3-4!</h2>
+                    <p class="text-muted">Recycling e-waste has never been simpler</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4>Tell Us What You Have</h4>
+                        <p>Select your e-waste items from our categories - from old phones to broken appliances</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4>Schedule Free Pickup</h4>
+                        <p>Choose a convenient time slot. Our Green Heroes will come to your doorstep</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h4>Get Instant Rewards</h4>
+                        <p>Receive EcoPoints immediately based on your items. No haggling, transparent pricing!</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h4>Redeem & Feel Good</h4>
+                        <p>Use your EcoPoints for mobile recharges, shopping vouchers, or donate to environmental causes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#booking" class="btn btn-primary btn-lg">Start Recycling Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Appeal Section -->
+    <section class="emotional-appeal">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="mb-4">Every Device You Recycle Has a Story</h2>
+                    <p class="lead mb-4">That old mobile phone? It connected you to loved ones. The first laptop? It helped you achieve dreams. Don't let their story end in a landfill.</p>
+                    <p>By recycling with RECRADLE, you're giving these devices a new life while earning rewards. It's a win-win for you and Mother Earth!</p>
+                    <a href="#booking" class="btn btn-accent btn-lg mt-3">Give Your E-Waste a New Purpose</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5 bg-light" id="categories">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">What E-Waste Can You Recycle?</h2>
+                    <p class="text-muted">We accept almost all electronic items - big or small</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <h4 class="card-title">Screens & Monitors</h4>
+                            <p class="card-text">TVs, computer monitors, laptops, tablets</p>
+                            <div class="reward-badge">Up to ₹2000</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-blender"></i>
+                            </div>
+                            <h4 class="card-title">Kitchen Appliances</h4>
+                            <p class="card-text">Mixers, grinders, microwaves, induction stoves</p>
+                            <div class="reward-badge">Up to ₹1500</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <h4 class="card-title">Temperature Exchange</h4>
+                            <p class="card-text">ACs, refrigerators, freezers, dehumidifiers</p>
+                            <div class="reward-badge">Up to ₹3500</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4 class="card-title">Mobile Devices</h4>
+                            <p class="card-text">Smartphones, tablets, smartwatches, accessories</p>
+                            <div class="reward-badge">Up to ₹5000</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <h4 class="card-title">Office Equipment</h4>
+                            <p class="card-text">Printers, scanners, photocopiers, projectors</p>
+                            <div class="reward-badge">Up to ₹2500</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="card-body text-center p-4">
+                            <div class="category-icon">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <h4 class="card-title">Small Appliances</h4>
+                            <p class="card-text">Irons, hair dryers, vacuum cleaners, fans</p>
+                            <div class="reward-badge">Up to ₹800</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#booking" class="btn btn-primary btn-lg">Book Pickup for Your Items</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-5" id="benefits">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">Why Choose RECRADLE?</h2>
+                    <p class="text-muted">We make e-waste recycling rewarding and hassle-free</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h4>Instant Rewards</h4>
+                        <p>Get EcoPoints immediately that you can redeem for mobile recharges, shopping vouchers, or cash transfers</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h4>Free Doorstep Pickup</h4>
+                        <p>Our trained Green Heroes come to your home or office at your convenience. No need to go anywhere!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4>Certificate of Contribution</h4>
+                        <p>Receive a personalized certificate acknowledging your environmental contribution. Share it proudly!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Data Security Guarantee</h4>
+                        <p>We completely wipe all data from devices using certified methods. Your privacy is our priority.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Plant a Tree</h4>
+                        <p>Option to donate your EcoPoints to plant trees in your name. Watch your environmental impact grow!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Loyalty Program</h4>
+                        <p>Earn bonus points with each recycling. The more you recycle, the more you earn! Special gifts for regular contributors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="py-5 bg-light" id="booking">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">Book Your Free E-Waste Pickup</h2>
+                    <p class="text-muted">Schedule a pickup in less than 2 minutes</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="booking-form">
+                        <div class="progress-container mb-4">
+                            <div class="progress-bar" style="width: 25%;" id="bookingProgress"></div>
+                        </div>
+                        
+                        <div id="step1">
+                            <h4 class="mb-4">Step 1: What would you like to recycle?</h4>
+                            <div class="category-selector">
+                                <div class="category-option" data-category="tv">
+                                    <div class="category-img">
+                                        <i class="fas fa-tv"></i>
+                                    </div>
+                                    <div>TV/Monitor</div>
+                                </div>
+                                <div class="category-option" data-category="mobile">
+                                    <div class="category-img">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div>Mobile/Tablet</div>
+                                </div>
+                                <div class="category-option" data-category="kitchen">
+                                    <div class="category-img">
+                                        <i class="fas fa-blender"></i>
+                                    </div>
+                                    <div>Kitchen Appliance</div>
+                                </div>
+                                <div class="category-option" data-category="ac">
+                                    <div class="category-img">
+                                        <i class="fas fa-wind"></i>
+                                    </div>
+                                    <div>AC/Refrigerator</div>
+                                </div>
+                                <div class="category-option" data-category="computer">
+                                    <div class="category-img">
+                                        <i class="fas fa-laptop"></i>
+                                    </div>
+                                    <div>Computer/Laptop</div>
+                                </div>
+                                <div class="category-option" data-category="other">
+                                    <div class="category-img">
+                                        <i class="fas fa-plug"></i>
+                                    </div>
+                                    <div>Other E-Waste</div>
+                                </div>
+                            </div>
+                            <div class="text-end mt-4">
+                                <button class="btn btn-primary" onclick="nextStep(2)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div id="step2" style="display: none;">
+                            <h4 class="mb-4">Step 2: Tell us more about your item</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Item Description*</label>
+                                <input type="text" class="form-control" id="itemDescription" placeholder="e.g., Samsung 32-inch LED TV, 5 years old" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Condition*</label>
+                                <select class="form-select" id="itemCondition" required>
+                                    <option value="" selected disabled>Select condition</option>
+                                    <option>Working</option>
+                                    <option>Not working but complete</option>
+                                    <option>Not working and damaged</option>
+                                    <option>Don't know</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Approximate Weight (kg)*</label>
+                                <input type="number" class="form-control" id="itemWeight" placeholder="e.g., 5" required>
+                            </div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button class="btn btn-outline-secondary" onclick="prevStep(1)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                                <button class="btn btn-primary" onclick="nextStep(3)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div id="step3" style="display: none;">
+                            <h4 class="mb-4">Step 3: Pickup Details</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name*</label>
+                                    <input type="text" class="form-control" id="customerName" placeholder="Your full name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number*</label>
+                                    <input type="tel" class="form-control" id="customerPhone" placeholder="10-digit mobile number" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address*</label>
+                                <input type="email" class="form-control" id="customerEmail" placeholder="Your email for confirmation" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Full Address*</label>
+                                <textarea class="form-control" id="customerAddress" rows="3" placeholder="Complete address with landmark" required></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">City*</label>
+                                    <input type="text" class="form-control" id="customerCity" placeholder="Your city" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pincode*</label>
+                                    <input type="text" class="form-control" id="customerPincode" placeholder="6-digit pincode" required>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button class="btn btn-outline-secondary" onclick="prevStep(2)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                                <button class="btn btn-primary" onclick="nextStep(4)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div id="step4" style="display: none;">
+                            <h4 class="mb-4">Step 4: Select Pickup Slot</h4>
+                            <p class="text-muted mb-4">Choose a convenient time for our Green Hero to visit</p>
+                            
+                            <div class="mb-4">
+                                <h5>Today</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="today-10">10:00 AM - 12:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="today-12">12:00 PM - 2:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="today-2">2:00 PM - 4:00 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>Tomorrow</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="tomorrow-10">10:00 AM - 12:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="tomorrow-12">12:00 PM - 2:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="tomorrow-2">2:00 PM - 4:00 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>Day After Tomorrow</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="dayafter-10">10:00 AM - 12:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="dayafter-12">12:00 PM - 2:00 PM</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="slot-option" data-slot="dayafter-2">2:00 PM - 4:00 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button class="btn btn-outline-secondary" onclick="prevStep(3)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                                <button class="btn btn-primary" onclick="validateAndConfirmBooking()">Confirm Booking</button>
+                            </div>
+                        </div>
+                        
+                        <div id="step5" style="display: none;">
+                            <div class="text-center py-4">
+                                <div class="mb-4">
+                                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                                </div>
+                                <h3 class="text-success mb-3">Pickup Scheduled Successfully!</h3>
+                                <p class="mb-4" id="confirmationMessage"></p>
+                                <div class="alert alert-info">
+                                    <strong>Booking Reference:</strong> <span id="bookingReference"></span>
+                                </div>
+                                <p>A confirmation email has been sent to <strong id="customerEmailDisplay"></strong>. You can track your pickup status in your dashboard.</p>
+                                <button class="btn btn-primary" onclick="resetBooking()">Schedule Another Pickup</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials/Quotes Section -->
+    <section class="py-5" id="testimonials">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">Inspiring Words on E-Waste</h2>
+                    <p class="text-muted">What experts say about responsible e-waste management</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"E-waste is the fastest growing waste stream in the world, growing at 3 times the rate of the global population. Responsible recycling is not just an option, it's an imperative for our planet's survival."</p>
+                        <div class="quote-author">- United Nations Environment Programme</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"One person's electronic waste is another person's treasure. The circular economy transforms discarded electronics into valuable resources, creating jobs and protecting our environment simultaneously."</p>
+                        <div class="quote-author">- World Economic Forum Report</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"When we recycle electronics, we conserve natural resources, reduce greenhouse gas emissions, and prevent pollution. Every device recycled is a step toward a sustainable future for generations to come."</p>
+                        <div class="quote-author">- Environmental Protection Agency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-5 bg-light" id="reviews">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">Share Your Experience</h2>
+                    <p class="text-muted">Help us improve by sharing your feedback</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="review-form">
+                        <form id="reviewForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Your Name*</label>
+                                    <input type="text" class="form-control" id="reviewName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Your Email*</label>
+                                    <input type="email" class="form-control" id="reviewEmail" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Rating</label>
+                                <div class="star-rating mb-3" id="starRating">
+                                    <span class="star" data-value="1"><i class="far fa-star"></i></span>
+                                    <span class="star" data-value="2"><i class="far fa-star"></i></span>
+                                    <span class="star" data-value="3"><i class="far fa-star"></i></span>
+                                    <span class="star" data-value="4"><i class="far fa-star"></i></span>
+                                    <span class="star" data-value="5"><i class="far fa-star"></i></span>
+                                </div>
+                                <input type="hidden" id="ratingValue" value="0">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Review*</label>
+                                <textarea class="form-control" id="reviewText" rows="4" placeholder="Share your experience with RECRADLE..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">Submit Review</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="mt-5" id="reviewsDisplay">
+                        <h4 class="mb-4">Recent Reviews</h4>
+                        <div id="reviewsContainer">
+                            <!-- Reviews will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title center-title">Frequently Asked Questions</h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How are the rewards calculated?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Rewards are based on the type of device, its weight, condition, and current market value of recoverable materials. We follow a transparent pricing model - you'll know the estimated value before confirming pickup!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Is my data safe when I recycle phones/laptops?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! We use certified data wiping techniques that completely erase all personal information. For devices that cannot be wiped, we physically destroy the storage components. Your privacy is guaranteed.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    What areas do you serve?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We currently serve all major cities across India and are expanding rapidly. During booking, you can check if we service your area. If not, leave your details and we'll notify you when we expand to your location!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What happens to my e-waste after pickup?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Your e-waste goes to our authorized recycling partners who follow all environmental guidelines. Devices are dismantled, components are sorted, and valuable materials are recovered for reuse. Hazardous materials are disposed of safely.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="fw-bold mb-3">Ready to declutter and earn rewards?</h3>
+                    <p class="mb-0">Join thousands of Indians who have turned their e-waste into eco-friendly rewards.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#booking" class="btn btn-accent btn-lg">Start Recycling Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-heading">
+                        <div class="logo-circle" style="display: inline-flex; margin-right: 10px;">R</div>
+                        RECRADLE
+                    </h3>
+                    <p class="mt-2">Give Tech a Second Cradle. India's most trusted e-waste management platform.</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="#how-it-works" class="text-white-50 text-decoration-none">How It Works</a></li>
+                        <li><a href="#categories" class="text-white-50 text-decoration-none">Categories</a></li>
+                        <li><a href="#benefits" class="text-white-50 text-decoration-none">Benefits</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> GS Road, Guwahati, Assam, India</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> recradle@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p class="text-white-50">Subscribe for recycling tips, offers, and environmental news.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email" id="newsletterEmail">
+                        <button class="btn btn-accent" type="button" onclick="subscribeNewsletter()">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2023 RECRADLE. All rights reserved. | Compliant with WEEE Guidelines & E-Waste Management Rules</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Icon -->
+    <div class="floating-icon" id="chatIcon">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div class="chat-bubble" id="chatBubble">
+        <p>Hi there! 👋 Have questions about recycling? We're here to help!</p>
+        <button class="btn btn-sm btn-primary w-100" onclick="startChat()">Start Chat</button>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to RECRADLE</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <p>New to RECRADLE? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Create an account</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Join RECRADLE</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" placeholder="First name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" placeholder="Last name" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Create a password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" placeholder="Re-enter your password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script>
+        // Global variables
+        let selectedCategory = '';
+        let selectedSlot = '';
+        let bookingData = {};
+        let reviews = [];
+        
+        // Initialize with sample reviews
+        window.onload = function() {
+            // Add some sample reviews
+            reviews = [
+                { name: "Priya Sharma", email: "priya@example.com", rating: 5, review: "Excellent service! The pickup was on time and the rewards were credited instantly. Highly recommended!", date: "2023-10-15" },
+                { name: "Rajesh Kumar", email: "rajesh@example.com", rating: 4, review: "Very convenient way to dispose of old electronics. The process was smooth and transparent.", date: "2023-10-10" },
+                { name: "Anjali Patel", email: "anjali@example.com", rating: 5, review: "I'm so happy I found RECRADLE. Instead of throwing my broken laptop away, I got ₹2200 and the satisfaction of helping the environment.", date: "2023-10-05" }
+            ];
+            
+            displayReviews();
+        };
+        
+        // Booking form functionality
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (step === 2) {
+                // Check if a category is selected
+                const selected = document.querySelector('.category-option.active');
+                if (!selected) {
+                    Swal.fire('Please select a category', 'Choose what type of e-waste you want to recycle', 'warning');
+                    return;
+                }
+                selectedCategory = selected.dataset.category;
+            } else if (step === 3) {
+                // Validate step 2 fields
+                if (!document.getElementById('itemDescription').value || 
+                    !document.getElementById('itemCondition').value || 
+                    !document.getElementById('itemWeight').value) {
+                    Swal.fire('Please fill all fields', 'All fields in step 2 are required', 'warning');
+                    return;
+                }
+            } else if (step === 4) {
+                // Validate step 3 fields
+                const requiredFields = ['customerName', 'customerPhone', 'customerEmail', 'customerAddress', 'customerCity', 'customerPincode'];
+                for (let field of requiredFields) {
+                    if (!document.getElementById(field).value) {
+                        Swal.fire('Please fill all fields', 'All fields in step 3 are required', 'warning');
+                        return;
+                    }
+                }
+                
+                // Validate email format
+                const email = document.getElementById('customerEmail').value;
+                if (!validateEmail(email)) {
+                    Swal.fire('Invalid email', 'Please enter a valid email address', 'warning');
+                    return;
+                }
+                
+                // Validate phone number
+                const phone = document.getElementById('customerPhone').value;
+                if (!validatePhone(phone)) {
+                    Swal.fire('Invalid phone number', 'Please enter a valid 10-digit mobile number', 'warning');
+                    return;
+                }
+            }
+            
+            document.getElementById('step' + (step-1)).style.display = 'none';
+            document.getElementById('step' + step).style.display = 'block';
+            document.getElementById('bookingProgress').style.width = (step * 25) + '%';
+            
+            // Scroll to top of booking form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function prevStep(step) {
+            document.getElementById('step' + (step+1)).style.display = 'none';
+            document.getElementById('step' + step).style.display = 'block';
+            document.getElementById('bookingProgress').style.width = (step * 25) + '%';
+        }
+        
+        function validateAndConfirmBooking() {
+            // Check if a slot is selected
+            if (!selectedSlot) {
+                Swal.fire('Please select a pickup slot', 'Choose a convenient time for pickup', 'warning');
+                return;
+            }
+            
+            // Gather all booking data
+            bookingData = {
+                category: selectedCategory,
+                itemDescription: document.getElementById('itemDescription').value,
+                itemCondition: document.getElementById('itemCondition').value,
+                itemWeight: document.getElementById('itemWeight').value,
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerEmail: document.getElementById('customerEmail').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                customerCity: document.getElementById('customerCity').value,
+                customerPincode: document.getElementById('customerPincode').value,
+                pickupSlot: selectedSlot,
+                bookingDate: new Date().toISOString(),
+                bookingRef: 'REC-' + Date.now().toString().substr(-6)
+            };
+            
+            // Send booking confirmation
+            sendBookingConfirmation();
+        }
+        
+        function sendBookingConfirmation() {
+            // Show loading
+            Swal.fire({
+                title: 'Processing your booking...',
+                text: 'Please wait while we schedule your pickup',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Generate confirmation message
+                const slotText = getSlotText(selectedSlot);
+                const confirmationMsg = `Thank you for choosing RECRADLE! Our Green Hero will visit you on ${slotText} to collect your ${bookingData.category} e-waste.`;
+                
+                // Update confirmation page
+                document.getElementById('confirmationMessage').textContent = confirmationMsg;
+                document.getElementById('bookingReference').textContent = bookingData.bookingRef;
+                document.getElementById('customerEmailDisplay').textContent = bookingData.customerEmail;
+                
+                // Send confirmation email (simulated)
+                sendEmailConfirmation();
+                
+                // Move to confirmation step
+                document.getElementById('step4').style.display = 'none';
+                document.getElementById('step5').style.display = 'block';
+                document.getElementById('bookingProgress').style.width = '100%';
+                
+                // Close loading
+                Swal.close();
+                
+                // Show success message
+                Swal.fire(
+                    'Booking Confirmed!',
+                    'Your pickup has been scheduled. A confirmation has been sent to your email.',
+                    'success'
+                );
+                
+                // Save booking to localStorage (simulating database)
+                saveBookingToStorage();
+                
+            }, 2000);
+        }
+        
+        function sendEmailConfirmation() {
+            // This is a simulation - in production, this would connect to a backend
+            const emailData = {
+                to: bookingData.customerEmail,
+                from: 'recradle@gmail.com',
+                subject: 'RECRADLE - Pickup Confirmation #' + bookingData.bookingRef,
+                body: `
+Dear ${bookingData.customerName},
+
+Thank you for choosing RECRADLE! Your e-waste pickup has been confirmed.
+
+Booking Details:
+- Reference: ${bookingData.bookingRef}
+- Item: ${bookingData.itemDescription}
+- Pickup Slot: ${getSlotText(bookingData.pickupSlot)}
+- Address: ${bookingData.customerAddress}, ${bookingData.customerCity} - ${bookingData.customerPincode}
+
+Our Green Hero will arrive at the scheduled time. Please ensure the device is accessible.
+
+You will receive EcoPoints based on the device condition and weight, which can be redeemed for rewards.
+
+Thank you for contributing to a greener planet!
+
+Warm regards,
+Team RECRADLE
+"Give Tech a Second Cradle"
+recradle@gmail.com
+                `
+            };
+            
+            // Log the email (simulating sending)
+            console.log('Email sent to:', emailData.to);
+            console.log('Email content:', emailData.body);
+            
+            // Also send to admin email
+            const adminEmail = {
+                to: 'recradle@gmail.com',
+                from: 'noreply@recradle.com',
+                subject: 'New Pickup Booking - ' + bookingData.bookingRef,
+                body: `
+New pickup booking received:
+
+Customer: ${bookingData.customerName}
+Phone: ${bookingData.customerPhone}
+Email: ${bookingData.customerEmail}
+Item: ${bookingData.itemDescription}
+Condition: ${bookingData.itemCondition}
+Weight: ${bookingData.itemWeight} kg
+Address: ${bookingData.customerAddress}, ${bookingData.customerCity}
+Pincode: ${bookingData.customerPincode}
+Pickup Slot: ${getSlotText(bookingData.pickupSlot)}
+Booking Ref: ${bookingData.bookingRef}
+                `
+            };
+            
+            console.log('Admin notification sent to:', adminEmail.to);
+        }
+        
+        function getSlotText(slot) {
+            const slotMap = {
+                'today-10': 'Today, 10:00 AM - 12:00 PM',
+                'today-12': 'Today, 12:00 PM - 2:00 PM',
+                'today-2': 'Today, 2:00 PM - 4:00 PM',
+                'tomorrow-10': 'Tomorrow, 10:00 AM - 12:00 PM',
+                'tomorrow-12': 'Tomorrow, 12:00 PM - 2:00 PM',
+                'tomorrow-2': 'Tomorrow, 2:00 PM - 4:00 PM',
+                'dayafter-10': 'Day after tomorrow, 10:00 AM - 12:00 PM',
+                'dayafter-12': 'Day after tomorrow, 12:00 PM - 2:00 PM',
+                'dayafter-2': 'Day after tomorrow, 2:00 PM - 4:00 PM'
+            };
+            return slotMap[slot] || 'Selected slot';
+        }
+        
+        function resetBooking() {
+            document.getElementById('step5').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('bookingProgress').style.width = '25%';
+            
+            // Reset all form fields
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.slot-option').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            document.getElementById('itemDescription').value = '';
+            document.getElementById('itemCondition').value = '';
+            document.getElementById('itemWeight').value = '';
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerEmail').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('customerCity').value = '';
+            document.getElementById('customerPincode').value = '';
+            
+            selectedCategory = '';
+            selectedSlot = '';
+            bookingData = {};
+            
+            // Scroll to top of booking form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Category selection
+        document.querySelectorAll('.category-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.category-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                selectedCategory = this.dataset.category;
+            });
+        });
+        
+        // Time slot selection
+        document.querySelectorAll('.slot-option').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.slot-option').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedSlot = this.dataset.slot;
+            });
+        });
+        
+        // Chat functionality
+        document.getElementById('chatIcon').addEventListener('click', function() {
+            const chatBubble = document.getElementById('chatBubble');
+            chatBubble.style.display = chatBubble.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        function startChat() {
+            Swal.fire('Chat feature', 'For a production website, this would connect to a live chat service like Intercom or Zendesk.', 'info');
+            document.getElementById('chatBubble').style.display = 'none';
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Star rating functionality
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.dataset.value;
+                document.getElementById('ratingValue').value = rating;
+                
+                stars.forEach(s => {
+                    if (s.dataset.value <= rating) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                        s.classList.add('active');
+                    } else {
+                        s.innerHTML = '<i class="far fa-star"></i>';
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Hover effect
+            star.addEventListener('mouseover', function() {
+                const rating = this.dataset.value;
+                stars.forEach(s => {
+                    if (s.dataset.value <= rating) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    } else {
+                        s.innerHTML = '<i class="far fa-star"></i>';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                const currentRating = document.getElementById('ratingValue').value;
+                stars.forEach(s => {
+                    if (s.dataset.value <= currentRating) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    } else {
+                        s.innerHTML = '<i class="far fa-star"></i>';
+                    }
+                });
+            });
+        });
+        
+        // Review form submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reviewName').value;
+            const email = document.getElementById('reviewEmail').value;
+            const rating = document.getElementById('ratingValue').value;
+            const reviewText = document.getElementById('reviewText').value;
+            
+            if (rating === '0') {
+                Swal.fire('Please provide a rating', 'Click on the stars to rate your experience', 'warning');
+                return;
+            }
+            
+            const newReview = {
+                name: name,
+                email: email,
+                rating: parseInt(rating),
+                review: reviewText,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            reviews.unshift(newReview); // Add to beginning
+            displayReviews();
+            
+            // Send review to admin (simulated)
+            sendReviewToAdmin(newReview);
+            
+            // Clear form
+            document.getElementById('reviewForm').reset();
+            document.getElementById('ratingValue').value = '0';
+            stars.forEach(s => {
+                s.innerHTML = '<i class="far fa-star"></i>';
+                s.classList.remove('active');
+            });
+            
+            Swal.fire('Thank you for your review!', 'Your feedback helps us improve our services.', 'success');
+        });
+        
+        function displayReviews() {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+            
+            // Show only latest 5 reviews
+            const recentReviews = reviews.slice(0, 5);
+            
+            if (recentReviews.length === 0) {
+                container.innerHTML = '<p class="text-muted">No reviews yet. Be the first to share your experience!</p>';
+                return;
+            }
+            
+            recentReviews.forEach(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'testimonial-card mb-3';
+                reviewElement.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="mb-1">${review.name}</h5>
+                            <div class="text-accent">${stars}</div>
+                        </div>
+                        <small class="text-muted">${review.date}</small>
+                    </div>
+                    <p class="mb-0">${review.review}</p>
+                `;
+                container.appendChild(reviewElement);
+            });
+        }
+        
+        function sendReviewToAdmin(review) {
+            // Simulate sending review to admin email
+            console.log('New review received:');
+            console.log('From:', review.name);
+            console.log('Rating:', review.rating + '/5');
+            console.log('Review:', review.review);
+            
+            // In production, this would send an email to recradle@gmail.com
+        }
+        
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if (!validateEmail(email)) {
+                Swal.fire('Invalid email', 'Please enter a valid email address', 'warning');
+                return;
+            }
+            
+            // Simulate subscription
+            console.log('Newsletter subscription:', email);
+            document.getElementById('newsletterEmail').value = '';
+            
+            Swal.fire('Subscribed!', 'You will now receive updates from RECRADLE.', 'success');
+        }
+        
+        // Form validation functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const re = /^\d{10}$/;
+            return re.test(phone);
+        }
+        
+        // Save booking to localStorage (simulating database)
+        function saveBookingToStorage() {
+            let bookings = JSON.parse(localStorage.getItem('recradleBookings')) || [];
+            bookings.push(bookingData);
+            localStorage.setItem('recradleBookings', JSON.stringify(bookings));
+        }
+        
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            Swal.fire('Login successful!', 'Welcome back to RECRADLE.', 'success').then(() => {
+                document.getElementById('loginModal').querySelector('.btn-close').click();
+            });
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            Swal.fire('Registration successful!', 'Your account has been created.', 'success').then(() => {
+                document.getElementById('registerModal').querySelector('.btn-close').click();
+            });
+        });
+        
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
